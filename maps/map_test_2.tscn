@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://03okmm7bvx3y"]
+
+[sub_resource type="Gradient" id="Gradient_ixhcu"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.5, 0.26999998, 0.26999998, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vivmo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w48qg"]
+width = 1152
+height = 648
+noise = SubResource("FastNoiseLite_vivmo")
+color_ramp = SubResource("Gradient_ixhcu")
+invert = true
+
+[node name="MapTest1" type="Node2D" unique_id=1856977823]
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2145322924]
+texture = SubResource("NoiseTexture2D_w48qg")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="SpawnLocation1" type="Node2D" parent="." unique_id=850307202 groups=["spawn_location"]]
+position = Vector2(350, 250)
+
+[node name="SpawnLocation2" type="Node2D" parent="." unique_id=1669692716 groups=["spawn_location"]]
+position = Vector2(750, 400)

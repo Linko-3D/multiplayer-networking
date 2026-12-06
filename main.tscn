@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://cljo0h54ukqrs" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player/player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bu7v2pl2x2mps" path="res://maps/map_test_1.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://03okmm7bvx3y" path="res://maps/map_test_2.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=2100020466]
+script = ExtResource("1_ig7tw")
+player = ExtResource("2_0xm2m")
+maps = Array[PackedScene]([ExtResource("3_h2yge"), ExtResource("4_1bvp3")])
+
+[node name="Map" type="Node2D" parent="." unique_id=84129329]
+unique_name_in_owner = true
+metadata/_edit_lock_ = true
+
+[node name="Players" type="Node2D" parent="." unique_id=2120073894]
+unique_name_in_owner = true
+y_sort_enabled = true
+metadata/_edit_lock_ = true
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=822294428]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_top = -33.0
+offset_right = 45.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="HostButton" type="Button" parent="Menu" unique_id=1097682379]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host game"
+
+[node name="JoinButton" type="Button" parent="Menu" unique_id=1361668091]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join game"
+
+[node name="SpawnButton" type="Button" parent="Menu" unique_id=1144180956]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Spawn"
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1584789483]
+_spawnable_scenes = PackedStringArray("uid://ckudr8chj1kgo")
+spawn_path = NodePath("../Players")
+
+[node name="MapSpawner" type="MultiplayerSpawner" parent="." unique_id=921901052]
+_spawnable_scenes = PackedStringArray("uid://bu7v2pl2x2mps", "uid://03okmm7bvx3y")
+spawn_path = NodePath("../Map")
+
+[connection signal="pressed" from="Menu/HostButton" to="." method="create_server"]
+[connection signal="pressed" from="Menu/JoinButton" to="." method="create_client"]
+[connection signal="pressed" from="Menu/SpawnButton" to="." method="_on_spawn_button_pressed"]
