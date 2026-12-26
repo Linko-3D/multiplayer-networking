@@ -44,7 +44,7 @@ func create_client():
 	)
 
 
-func _on_spawn_button_pressed() -> void:
+func _on_spawn_button_pressed():
 	rpc_id(1, "spawn_player")
 	%SpawnButton.hide()
 
